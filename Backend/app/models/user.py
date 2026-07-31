@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.orm import relationship
 from app.database.database import Base
 from datetime import datetime
 
@@ -12,3 +13,5 @@ class User(Base):
     password_hash = Column(String(255), nullable=False)
     institution = Column(String(100))
     created_at = Column(DateTime, default=datetime.utcnow)
+
+    simulations = relationship("Simulation", back_populates="user")

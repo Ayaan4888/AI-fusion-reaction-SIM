@@ -18,6 +18,7 @@ def register_user(db: Session, user: UserRegister):
     # Hash the password
     hashed_password = pwd_context.hash(user.password)
 
+   
     # Create User object
     new_user = User(
         full_name=user.full_name,
